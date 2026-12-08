@@ -260,6 +260,171 @@ footer{
 
 }
 
+
+    /* お問い合わせフォーム */
+    .contact{
+      padding:100px 8%;
+      border-top:1px solid rgba(0,120,255,.1);
+    }
+
+    .contact h2{
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    .contact-lead{
+      color:#cbd5e1;
+      max-width:900px;
+      margin:0 0 40px;
+    }
+
+    .contact-form{
+      max-width:900px;
+      margin:0 auto;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(59,130,246,.2);
+      border-radius:28px;
+      padding:50px;
+    }
+
+    .form-group{
+      margin-bottom:28px;
+    }
+
+    .form-group label{
+      display:block;
+      font-weight:bold;
+      margin-bottom:10px;
+    }
+
+    .required,
+    .optional{
+      display:inline-block;
+      color:#fff;
+      font-size:12px;
+      font-weight:bold;
+      line-height:1.4;
+      padding:2px 8px;
+      border-radius:999px;
+      margin-left:8px;
+      vertical-align:middle;
+    }
+
+    .required{
+      background:#dc2626;
+    }
+
+    .optional{
+      background:#475569;
+    }
+
+    .contact-form input[type="text"],
+    .contact-form input[type="email"],
+    .contact-form input[type="tel"],
+    .contact-form select,
+    .contact-form textarea{
+      width:100%;
+      box-sizing:border-box;
+      min-height:52px;
+      padding:14px 16px;
+      font:inherit;
+      color:#fff;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(59,130,246,.35);
+      border-radius:12px;
+    }
+
+    .contact-form select option{
+      color:#111827;
+    }
+
+    .contact-form textarea{
+      line-height:1.8;
+      resize:vertical;
+    }
+
+    .contact-form input[type="text"]:focus,
+    .contact-form input[type="email"]:focus,
+    .contact-form input[type="tel"]:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus{
+      outline:2px solid #3b82f6;
+      outline-offset:2px;
+      border-color:#3b82f6;
+    }
+
+    .form-consent label{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      cursor:pointer;
+      margin-bottom:0;
+    }
+
+    .form-consent input[type="checkbox"]{
+      width:22px;
+      height:22px;
+      flex-shrink:0;
+      margin-top:4px;
+      accent-color:#2563eb;
+    }
+
+    .form-consent input[type="checkbox"]:focus-visible{
+      outline:2px solid #3b82f6;
+      outline-offset:2px;
+    }
+
+    .privacy-note{
+      color:#94a3b8;
+      font-size:14px;
+      margin:8px 0 0 34px;
+    }
+
+    .mail-note{
+      color:#cbd5e1;
+      font-size:14px;
+      margin:0 0 20px;
+    }
+
+    .submit-btn{
+      display:inline-block;
+      min-height:56px;
+      background:#2563eb;
+      color:#fff;
+      border:none;
+      padding:16px 48px;
+      border-radius:999px;
+      font:inherit;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .submit-btn:hover{
+      background:#1d4ed8;
+    }
+
+    .submit-btn:focus-visible{
+      outline:2px solid #3b82f6;
+      outline-offset:3px;
+    }
+
+    @media(max-width:768px){
+      .contact{
+        padding:70px 6%;
+      }
+
+      .contact h2{
+        font-size:32px;
+      }
+
+      .contact-form{
+        padding:30px 24px;
+      }
+
+      .submit-btn{
+        width:100%;
+      }
+    }
 </style>
 </head>
 
@@ -456,9 +621,100 @@ footer{
 
 </section>
 
+  <section class="contact" id="contact">
+    <div class="section-title">CONTACT</div>
+    <h2>お問い合わせ</h2>
+    <p class="contact-lead">事業内容や協業に関するご相談など、お気軽にお問い合わせください。内容を確認のうえ、担当者よりご連絡いたします。</p>
+
+    <form class="contact-form" id="contact-form">
+      <div class="form-group">
+        <label for="inquiry-type">お問い合わせ種別<span class="required">必須</span></label>
+        <select id="inquiry-type" name="inquiry-type" required>
+          <option value="">選択してください</option>
+          <option value="事業内容について">事業内容について</option>
+          <option value="採用について">採用について</option>
+          <option value="協業・パートナーについて">協業・パートナーについて</option>
+          <option value="その他">その他</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="company-name">会社名・団体名<span class="optional">任意</span></label>
+        <input type="text" id="company-name" name="company-name" autocomplete="organization">
+      </div>
+
+      <div class="form-group">
+        <label for="contact-name">お名前<span class="required">必須</span></label>
+        <input type="text" id="contact-name" name="name" autocomplete="name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="contact-email">メールアドレス<span class="required">必須</span></label>
+        <input type="email" id="contact-email" name="email" autocomplete="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="contact-phone">電話番号<span class="optional">任意</span></label>
+        <input type="tel" id="contact-phone" name="phone" autocomplete="tel">
+      </div>
+
+      <div class="form-group">
+        <label for="contact-subject">件名<span class="optional">任意</span></label>
+        <input type="text" id="contact-subject" name="subject">
+      </div>
+
+      <div class="form-group">
+        <label for="contact-message">お問い合わせ内容<span class="required">必須</span></label>
+        <textarea id="contact-message" name="message" rows="6" required></textarea>
+      </div>
+
+      <div class="form-group form-consent">
+        <label for="privacy-consent">
+          <input type="checkbox" id="privacy-consent" name="privacy-consent" required>
+          <span>個人情報の取り扱いに同意します<span class="required">必須</span></span>
+        </label>
+        <p class="privacy-note">ご入力いただいた個人情報は、お問い合わせへの回答のためにのみ使用いたします。</p>
+      </div>
+
+      <p class="mail-note">送信ボタンを押すと、お使いのメールソフトが開きます。内容をご確認のうえ、メールを送信してください。</p>
+
+      <button type="submit" class="submit-btn">送信する</button>
+    </form>
+  </section>
+
 <footer>
   © 2026 FROW Inc. All Rights Reserved.
 </footer>
+
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      var type = document.getElementById('inquiry-type').value;
+      var company = document.getElementById('company-name').value;
+      var name = document.getElementById('contact-name').value;
+      var email = document.getElementById('contact-email').value;
+      var phone = document.getElementById('contact-phone').value;
+      var subject = document.getElementById('contact-subject').value;
+      var message = document.getElementById('contact-message').value;
+
+      var subjectLine = '【ホームページからのお問い合わせ】' + (subject.trim() ? subject.trim() : type);
+      var body = [
+        'お問い合わせ種別：' + type,
+        '会社名・団体名：' + company,
+        'お名前：' + name,
+        'メールアドレス：' + email,
+        '電話番号：' + phone,
+        '件名：' + subject,
+        'お問い合わせ内容：',
+        message,
+        '',
+        '個人情報の取り扱い：同意します'
+      ].join('\n');
+
+      window.location.href = 'mailto:r.fukuyama@frow.co.jp?subject=' + encodeURIComponent(subjectLine) + '&body=' + encodeURIComponent(body);
+    });
+  </script>
 
 </body>
 </html>
