@@ -6,6 +6,16 @@
 
 <title>メンバー | 株式会社FROW</title>
 
+<meta name="description" content="株式会社FROWのメンバー紹介。代表取締役社長 梅崎佑太、取締役副社長 福山凌太。代表挨拶と役員紹介。" />
+<meta property="og:title" content="メンバー | 株式会社FROW" />
+<meta property="og:description" content="株式会社FROWのメンバー紹介。代表取締役社長 梅崎佑太、取締役副社長 福山凌太。代表挨拶と役員紹介。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://frow-inc.github.io/members.html" />
+<meta property="og:image" content="https://frow-inc.github.io/logo.png" />
+<meta property="og:site_name" content="株式会社FROW" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://frow-inc.github.io/members.html" />
+
 <style>
 
 *{
@@ -729,6 +739,40 @@ footer{
       }
       .reveal{opacity:1; transform:none;}
     }
+
+    .coming-soon{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:#93c5fd;
+      font-weight:700;
+      letter-spacing:6px;
+      background:
+        linear-gradient(rgba(59,130,246,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,.07) 1px, transparent 1px),
+        rgba(59,130,246,.08);
+      background-size:34px 34px,34px 34px,100% 100%;
+    }
+    .greeting .coming-soon{
+      width:320px;
+      max-width:100%;
+      aspect-ratio:4/5;
+      border-radius:28px;
+      border:1px solid rgba(59,130,246,.2);
+      font-size:24px;
+    }
+    .member-card .coming-soon{
+      width:100%;
+      aspect-ratio:4/3;
+      border-radius:20px;
+      border:1px solid rgba(59,130,246,.2);
+      margin-bottom:20px;
+      font-size:20px;
+    }
+    @media(max-width:768px){
+      .greeting .coming-soon{width:100%;}
+    }
 </style>
 </head>
 
@@ -756,7 +800,7 @@ footer{
   <h2>メンバー</h2>
 
   <div class="greeting">
-    <img src="umezaki.jpg" alt="代表取締役社長 梅崎 佑太">
+    <div class="coming-soon">COMING<br>SOON</div>
     <div class="greeting-text">
       <h3>代表挨拶</h3>
       <p>私たちFROWは、「覚醒は、没頭の先にある。」という理念のもと、人が最も力を発揮できる"FLOW"を創ることに挑戦しています。</p>
@@ -771,12 +815,12 @@ footer{
     <h3>役員紹介</h3>
     <div class="cards">
       <div class="card member-card">
-        <img src="umezaki.jpg" alt="梅崎 佑太">
+        <div class="coming-soon">COMING SOON</div>
         <div class="member-role">代表取締役社長</div>
         <h3>梅崎 佑太</h3>
       </div>
       <div class="card member-card">
-        <div class="member-placeholder">福</div>
+        <div class="coming-soon">COMING SOON</div>
         <div class="member-role">取締役副社長</div>
         <h3>福山 凌太</h3>
       </div>
