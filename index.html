@@ -1,108 +1,693 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
 <title>FROW Inc.</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#000;color:#fff;line-height:1.8;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at top,#0066ff55,transparent 50%),radial-gradient(circle at bottom right,#0033aa44,transparent 40%);pointer-events:none;z-index:-1}
-a{color:#fff;text-decoration:none}
-header{position:sticky;top:0;z-index:999;display:flex;justify-content:space-between;align-items:center;padding:24px 8%;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,120,255,.2)}
-.logo{height:80px;width:auto;display:block}
-nav{display:flex;gap:32px;font-size:14px}
-nav a:hover{color:#3b82f6}
-.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 8%}
-.hero-logo{width:min(620px,90vw);margin-bottom:40px;filter:drop-shadow(0 0 35px rgba(0,120,255,.45))}
-.hero h1{font-size:clamp(42px,7vw,82px);line-height:1.25;letter-spacing:.08em}
-.hero h1 span{color:#2563eb}
-.hero p{margin-top:28px;color:#ccc;font-size:18px}
-.button{display:inline-block;margin-top:42px;padding:16px 42px;background:#2563eb;border-radius:30px;font-weight:bold}
-section{padding:110px 8%}
-.label{color:#3b82f6;letter-spacing:4px;font-weight:bold;font-size:14px}
-h2{font-size:42px;margin:15px 0 35px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
-.card{background:#111;padding:35px;border-radius:18px;border:1px solid #222}
-.card h3{font-size:24px;margin-bottom:15px}
-.card p{color:#bbb}
-.about p{font-size:20px;color:#ddd;max-width:900px}
-.company table{width:100%;border-collapse:collapse;max-width:900px}
-.company th,.company td{padding:20px;border-bottom:1px solid #222;text-align:left}
-.company th{width:220px;color:#aaa}
-footer{text-align:center;padding:40px;color:#777;border-top:1px solid #222}
-footer a{color:#9ca3af;text-decoration:underline}
-.contact-form{max-width:760px;display:grid;gap:22px}
-.form-group label{display:block;font-weight:bold;margin-bottom:8px;font-size:15px}
-.required{color:#f87171;font-size:13px;margin-left:8px}
-.optional{color:#9ca3af;font-size:13px;margin-left:8px}
-.contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #333;background:#0b0b0b;color:#fff;font-size:16px;font-family:inherit}
-.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.25)}
-.contact-form textarea{resize:vertical}
-.form-error{display:none;color:#f87171;font-size:14px;margin-top:6px}
-.consent{display:flex;gap:12px;align-items:flex-start;color:#ddd;font-size:15px}
-.consent input{width:auto;margin-top:6px;accent-color:#2563eb}
-.consent a{color:#3b82f6;text-decoration:underline}
-.submit-btn{justify-self:start;padding:16px 42px;background:#2563eb;border:none;border-radius:30px;color:#fff;font-weight:bold;font-size:16px;cursor:pointer;font-family:inherit}
-.submit-btn:hover{background:#1d4ed8}
-.form-note{color:#aaa;font-size:14px}
-.privacy-body{max-width:900px;color:#ddd}
-.privacy-body h3{color:#fff;font-size:20px;margin:32px 0 10px}
-.privacy-body ul{margin:10px 0 10px 22px}
-@media(max-width:700px){nav{gap:14px;font-size:12px}h2{font-size:32px}section{padding:80px 6%}.company th,.company td{display:block;width:100%}.submit-btn{width:100%}}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#000;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at top,#0066ff55,transparent 50%);
+  pointer-events:none;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:24px 8%;
+  border-bottom:1px solid rgba(0,120,255,.2);
+  backdrop-filter:blur(10px);
+  position:sticky;
+  top:0;
+  background:rgba(0,0,0,.7);
+  z-index:999;
+}
+
+.logo{
+  height:80px;
+}
+
+nav{
+  display:flex;
+  gap:30px;
+}
+
+nav a{
+  color:#aaa;
+  text-decoration:none;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:#3b82f6;
+}
+
+.hero{
+  padding:120px 8%;
+}
+
+.hero small{
+  color:#3b82f6;
+  letter-spacing:4px;
+  font-size:14px;
+}
+
+.hero h1{
+  font-size:72px;
+  line-height:1.1;
+  margin:25px 0;
+}
+
+.hero-description{
+  max-width:700px;
+  color:#aaa;
+  font-size:18px;
+  line-height:2.2;
+  margin-top:40px;
+}
+
+.hero-message{
+  margin:50px 0;
+  display:flex;
+  flex-direction:column;
+  gap:32px;
+  max-width:1000px;
+}
+
+.message-block{
+  border-left:3px solid #3b82f6;
+  padding-left:20px;
+}
+
+.message-block span{
+  display:block;
+  color:#3b82f6;
+  font-size:14px;
+  letter-spacing:3px;
+  margin-bottom:12px;
+}
+
+.message-block p{
+  font-size:34px;
+  line-height:1.7;
+  font-weight:700;
+  color:#fff;
+}
+
+.btns{
+  margin-top:50px;
+}
+
+.btn{
+  display:inline-block;
+  padding:16px 32px;
+  border-radius:16px;
+  text-decoration:none;
+  margin-right:16px;
+  transition:.3s;
+}
+
+.primary{
+  background:#2563eb;
+  color:white;
+  box-shadow:0 0 30px rgba(37,99,235,.5);
+}
+
+.primary:hover{
+  background:#3b82f6;
+}
+
+.secondary{
+  border:1px solid rgba(59,130,246,.5);
+  color:white;
+}
+
+.secondary:hover{
+  background:rgba(59,130,246,.1);
+}
+
+section{
+  position:relative;
+  z-index:1;
+}
+
+.services,
+.about,
+.company{
+  padding:100px 8%;
+  border-top:1px solid rgba(0,120,255,.1);
+}
+
+.section-title{
+  color:#3b82f6;
+  letter-spacing:4px;
+  margin-bottom:15px;
+  font-size:14px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  margin-top:50px;
+}
+
+.card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(59,130,246,.2);
+  padding:35px;
+  border-radius:28px;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  border-color:#3b82f6;
+  box-shadow:0 0 40px rgba(59,130,246,.2);
+}
+
+.card h3{
+  margin-bottom:15px;
+  font-size:24px;
+}
+
+.card p{
+  color:#aaa;
+  line-height:1.9;
+}
+
+.about p{
+  color:#aaa;
+  line-height:2;
+  max-width:900px;
+  margin-top:20px;
+  font-size:18px;
+}
+
+.company-info{
+  display:grid;
+  gap:18px;
+  margin-top:40px;
+  color:#ccc;
+  line-height:1.8;
+}
+
+.company-info div{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(59,130,246,.1);
+  padding:20px 24px;
+  border-radius:16px;
+}
+
+footer{
+  padding:40px 8%;
+  border-top:1px solid rgba(0,120,255,.1);
+  color:#666;
+  text-align:center;
+}
+
+@media(max-width:768px){
+
+  header{
+    flex-direction:column;
+    gap:20px;
+  }
+
+  nav{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:16px;
+    font-size:14px;
+  }
+
+  .hero{
+    padding:90px 8%;
+  }
+
+  .hero h1{
+    font-size:42px;
+  }
+
+  .message-block p{
+    font-size:24px;
+  }
+
+  .hero-description{
+    font-size:16px;
+  }
+
+}
+
+
+    /* お問い合わせフォーム */
+    .contact{
+      padding:100px 8%;
+      border-top:1px solid rgba(0,120,255,.1);
+    }
+
+    .contact h2{
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    .contact-lead{
+      color:#cbd5e1;
+      max-width:900px;
+      margin:0 0 40px;
+    }
+
+    .contact-form{
+      max-width:900px;
+      margin:0 auto;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(59,130,246,.2);
+      border-radius:28px;
+      padding:50px;
+    }
+
+    .form-group{
+      margin-bottom:28px;
+    }
+
+    .form-group label{
+      display:block;
+      font-weight:bold;
+      margin-bottom:10px;
+    }
+
+    .required,
+    .optional{
+      display:inline-block;
+      color:#fff;
+      font-size:12px;
+      font-weight:bold;
+      line-height:1.4;
+      padding:2px 8px;
+      border-radius:999px;
+      margin-left:8px;
+      vertical-align:middle;
+    }
+
+    .required{
+      background:#dc2626;
+    }
+
+    .optional{
+      background:#475569;
+    }
+
+    .contact-form input[type="text"],
+    .contact-form input[type="email"],
+    .contact-form input[type="tel"],
+    .contact-form select,
+    .contact-form textarea{
+      width:100%;
+      box-sizing:border-box;
+      min-height:52px;
+      padding:14px 16px;
+      font:inherit;
+      color:#fff;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(59,130,246,.35);
+      border-radius:12px;
+    }
+
+    .contact-form select option{
+      color:#111827;
+    }
+
+    .contact-form textarea{
+      line-height:1.8;
+      resize:vertical;
+    }
+
+    .contact-form input[type="text"]:focus,
+    .contact-form input[type="email"]:focus,
+    .contact-form input[type="tel"]:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus{
+      outline:2px solid #3b82f6;
+      outline-offset:2px;
+      border-color:#3b82f6;
+    }
+
+    .form-consent label{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      cursor:pointer;
+      margin-bottom:0;
+    }
+
+    .form-consent input[type="checkbox"]{
+      width:22px;
+      height:22px;
+      flex-shrink:0;
+      margin-top:4px;
+      accent-color:#2563eb;
+    }
+
+    .form-consent input[type="checkbox"]:focus-visible{
+      outline:2px solid #3b82f6;
+      outline-offset:2px;
+    }
+
+    .privacy-note{
+      color:#94a3b8;
+      font-size:14px;
+      margin:8px 0 0 34px;
+    }
+
+    .mail-note{
+      color:#cbd5e1;
+      font-size:14px;
+      margin:0 0 20px;
+    }
+
+    .submit-btn{
+      display:inline-block;
+      min-height:56px;
+      background:#2563eb;
+      color:#fff;
+      border:none;
+      padding:16px 48px;
+      border-radius:999px;
+      font:inherit;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .submit-btn:hover{
+      background:#1d4ed8;
+    }
+
+    .submit-btn:focus-visible{
+      outline:2px solid #3b82f6;
+      outline-offset:3px;
+    }
+
+    @media(max-width:768px){
+      .contact{
+        padding:70px 6%;
+      }
+
+      .contact h2{
+        font-size:32px;
+      }
+
+      .contact-form{
+        padding:30px 24px;
+      }
+
+      .submit-btn{
+        width:100%;
+      }
+    }
+
+    /* プライバシーポリシー */
+    .privacy-policy{
+      padding:100px 8%;
+      border-top:1px solid rgba(0,120,255,.1);
+    }
+
+    .privacy-policy h2{
+      font-size:42px;
+      margin-bottom:40px;
+    }
+
+    .privacy-policy-body{
+      max-width:900px;
+      margin:0 auto;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(59,130,246,.2);
+      border-radius:28px;
+      padding:50px;
+      color:#cbd5e1;
+      line-height:1.9;
+      text-align:left;
+    }
+
+    .privacy-policy-body p{
+      margin:0;
+    }
+
+    .privacy-policy-body h3{
+      color:#fff;
+      font-size:20px;
+      margin:36px 0 10px;
+    }
+
+    .privacy-policy-meta{
+      margin-top:40px;
+    }
+
+    .form-consent a{
+      color:#3b82f6;
+    }
+
+    .form-consent a:focus-visible{
+      outline:2px solid #3b82f6;
+      outline-offset:2px;
+    }
+
+    @media(max-width:768px){
+      .privacy-policy{
+        padding:70px 6%;
+      }
+
+      .privacy-policy h2{
+        font-size:32px;
+      }
+
+      .privacy-policy-body{
+        padding:30px 24px;
+      }
+    }
 </style>
 </head>
+
 <body>
+
 <header>
-<img src="logo.png" alt="FROW" class="logo">
-<nav>
-<a href="#services">事業内容</a>
-<a href="#about">会社概要</a>
-<a href="#company">会社情報</a>
-<a href="members.html">メンバー</a>
-<a href="contact.html">お問い合わせ</a>
-</nav>
+
+  <img src="logo.png" class="logo" alt="FROW Inc. Logo">
+
+  <nav>
+    <a href="#services">事業内容</a>
+    <a href="#about">会社概要</a>
+    <a href="#company">会社情報</a>
+    <a href="members.html">メンバー</a>
+    <a href="contact.html">お問い合わせ</a>
+  </nav>
+
 </header>
-<main class="hero">
-<img src="logo.png" alt="FROW" class="hero-logo">
-<h1>覚醒は、<span>没頭</span>の先にある。</h1>
-<p>通信インフラと人材ソリューションを通じて、人が最も力を発揮できる“FLOW”を創る。</p>
-<a class="button" href="contact.html">お問い合わせ</a>
-</main>
-<section id="services">
-<div class="label">SERVICES</div>
-<h2>事業内容</h2>
-<div class="grid">
-<div class="card">
-<h3>通信インフラ事業</h3>
-<p>光回線・モバイル通信などの提案・販売を通じて、お客様の暮らしとビジネスを支える通信環境づくりを支援します。</p>
-</div>
-<div class="card">
-<h3>人材ソリューション事業</h3>
-<p>企業の成長に必要な人材の採用・育成・定着を支援し、組織と個人がともに力を発揮できる環境を創ります。</p>
-</div>
-</div>
+
+<section class="hero">
+
+  <small>FROW Inc.</small>
+
+  <h1>
+    FROW
+  </h1>
+
+  <div class="hero-message">
+
+    <div class="message-block">
+      <span>Philosophy</span>
+      <p>
+        「覚醒は、没頭の先にある。」
+      </p>
+    </div>
+
+    <div class="message-block">
+      <span>Mission</span>
+      <p>
+        「人が最も力を発揮できる”FLOW”を創る。」
+      </p>
+    </div>
+
+    <div class="message-block">
+      <span>Vision</span>
+      <p>
+        「熱狂と集中が、社会を動かす。」
+      </p>
+    </div>
+
+  </div>
+
+  <p class="hero-description">
+
+    "FROW"とは、<br>
+    FLOW と GROW を織り交ぜた名前。<br><br>
+
+    FLOWは、挑戦の中で生まれる集中。<br>
+    時間を忘れるほど集中し、<br>
+    自分の力を最大限に発揮している状態。<br><br>
+
+    GROWは、その没頭の先にある成長。<br>
+    挑戦を重ねるたびに、<br>
+    人は昨日の自分を超えていく。<br><br>
+
+    集中が成長を生み、成長が次の挑戦を呼ぶ。<br>
+    その循環こそが、"FROW"。<br><br>
+
+    FROW Inc. は、<br>
+    挑戦的集中と成長が循環する環境を創り、<br>
+    社会に新たな価値を生み出します。
+
+  </p>
+
+  <div class="btns">
+    <a href="#services" class="btn primary">事業内容を見る</a>
+    <a href="#about" class="btn secondary">会社概要</a>
+  </div>
+
 </section>
-<section id="about" class="about">
-<div class="label">ABOUT</div>
-<h2>会社概要</h2>
-<p>
-FROWは、「覚醒は、没頭の先にある。」という理念のもと、人が最も力を発揮できる“FLOW”を創ることに挑戦しています。挑戦の中で生まれる集中が成長を生み、その成長が次の挑戦を呼ぶ。その循環を社会全体に広げていくことが私たちの使命です。
-</p>
+
+<section class="services" id="services">
+
+  <div class="section-title">
+    SERVICES
+  </div>
+
+  <h2>事業内容</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>プロジェクト支援業務</h3>
+      <p>
+        一般事務・各種オペレーション業務を中心に、<br>
+        プロジェクト推進に必要な幅広い支援を行います。<br>
+        柔軟な対応力で、現場運営をサポートします。<br>
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>エンジニアリング業務</h3>
+      <p>
+        モバイル基地局建設工事に関わる<br>
+        各工程の技術支援を行います。<br>
+        通信インフラ分野における専門性を活かし、<br>
+        安定したプロジェクト運営を支援します。<br>
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>PMOサービス</h3>
+      <p>
+        業界を問わず、<br>
+        プロジェクトマネジメント支援を行います。<br>
+        進捗管理・調整・各種管理など、<br>
+        円滑なプロジェクト推進をサポートします。<br>
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>モバイル基地局建設工事</h3>
+      <p>
+        屋内基地局工事における<br>
+        施工支援・現場対応を行います。<br>
+        安全性と品質を重視し、<br>
+        通信インフラ構築を支援します。<br>
+      </p>
+    </div>
+
+  </div>
+
 </section>
-<section id="company" class="company">
-<div class="label">COMPANY</div>
-<h2>会社情報</h2>
-<table>
-<tr><th>会社名</th><td>株式会社FROW</td></tr>
-<tr><th>代表者</th><td>代表取締役社長 梅崎 佑太</td></tr>
-<tr><th>事業内容</th><td>通信インフラ事業 / 人材ソリューション事業</td></tr>
-</table>
+
+<section class="about" id="about">
+
+  <div class="section-title">
+    ABOUT
+  </div>
+
+  <h2>会社概要</h2>
+
+  <p>
+    FROW Inc. は、<br>
+    通信インフラと人材ソリューションを通じて、<br>
+    社会を支える企業です。<br><br>
+
+    プロジェクト支援・技術支援・PMOサービスを中心に、<br>
+    柔軟な対応力と専門性を活かし、<br>
+    お客様に信頼されるサービスを提供しています。
+  </p>
+
 </section>
+
+<section class="company" id="company">
+
+  <div class="section-title">
+    COMPANY
+  </div>
+
+  <h2>会社情報</h2>
+
+  <div class="company-info">
+
+    <div>
+      <strong>会社法人等番号：</strong>
+      2900-03-018502
+    </div>
+
+    <div>
+      <strong>会社名：</strong>
+      株式会社 FROW
+    </div>
+
+    <div>
+      <strong>会社名（英語表記）：</strong>
+      FROW Inc.
+    </div>
+
+    <div>
+      <strong>所在地：</strong>
+      〒812-0011 福岡県福岡市博多区博多駅前２丁目１７−１ 博多プレステージ1F
+    </div>
+
+    <div>
+      <strong>設立：</strong>
+      2026年5月25日
+    </div>
+
+    <div>
+      <strong>役員：</strong> 代表取締役社長　梅崎 佑太<br>
+      　　　取締役副社長　福山 凌太
+    </div>
+
+  </div>
+
+</section>
+
 <footer>
-© 2026 FROW Inc. All rights reserved.<br>
-<a href="contact.html#privacy-policy">プライバシーポリシー</a>
+  © 2026 FROW Inc. All Rights Reserved.
 </footer>
+
+
 </body>
 </html>

@@ -1,100 +1,641 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
 <title>メンバー | 株式会社FROW</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#000;color:#fff;line-height:1.8;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at top,#0066ff55,transparent 50%),radial-gradient(circle at bottom right,#0033aa44,transparent 40%);pointer-events:none;z-index:-1}
-a{color:#fff;text-decoration:none}
-header{position:sticky;top:0;z-index:999;display:flex;justify-content:space-between;align-items:center;padding:24px 8%;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,120,255,.2)}
-.logo{height:80px;width:auto;display:block}
-nav{display:flex;gap:32px;font-size:14px}
-nav a:hover{color:#3b82f6}
-.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 8%}
-.hero-logo{width:min(620px,90vw);margin-bottom:40px;filter:drop-shadow(0 0 35px rgba(0,120,255,.45))}
-.hero h1{font-size:clamp(42px,7vw,82px);line-height:1.25;letter-spacing:.08em}
-.hero h1 span{color:#2563eb}
-.hero p{margin-top:28px;color:#ccc;font-size:18px}
-.button{display:inline-block;margin-top:42px;padding:16px 42px;background:#2563eb;border-radius:30px;font-weight:bold}
-section{padding:110px 8%}
-.label{color:#3b82f6;letter-spacing:4px;font-weight:bold;font-size:14px}
-h2{font-size:42px;margin:15px 0 35px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
-.card{background:#111;padding:35px;border-radius:18px;border:1px solid #222}
-.card h3{font-size:24px;margin-bottom:15px}
-.card p{color:#bbb}
-.about p{font-size:20px;color:#ddd;max-width:900px}
-.company table{width:100%;border-collapse:collapse;max-width:900px}
-.company th,.company td{padding:20px;border-bottom:1px solid #222;text-align:left}
-.company th{width:220px;color:#aaa}
-footer{text-align:center;padding:40px;color:#777;border-top:1px solid #222}
-footer a{color:#9ca3af;text-decoration:underline}
-.greeting{display:flex;gap:48px;align-items:center}
-.greeting-photo{flex:0 0 38%}
-.greeting-photo img{width:100%;height:520px;object-fit:cover;object-position:top;border-radius:18px;border:1px solid #222;display:block}
-.greeting-text{flex:1}
-.greeting-text h3{font-size:26px;margin-bottom:24px}
-.greeting-text p{color:#ddd;margin-bottom:20px}
-.greeting-sign{color:#fff;font-weight:bold;margin-top:28px}
-.member-card{text-align:center}
-.member-card img{width:180px;height:180px;object-fit:cover;border-radius:50%;margin:0 auto 24px;display:block;border:2px solid #2563eb}
-.member-placeholder{width:180px;height:180px;border-radius:50%;margin:0 auto 24px;border:2px solid #2563eb;background:rgba(37,99,235,.15);color:#3b82f6;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:bold}
-.member-role{color:#3b82f6;font-weight:bold}
-.contact-cta{padding:0 8% 110px;text-align:center}
-@media(max-width:760px){.greeting{flex-direction:column;gap:32px}.greeting-photo{flex:none;width:100%}}
-@media(max-width:700px){nav{gap:14px;font-size:12px}h2{font-size:32px}section{padding:80px 6%}.company th,.company td{display:block;width:100%}}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#000;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at top,#0066ff55,transparent 50%);
+  pointer-events:none;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:24px 8%;
+  border-bottom:1px solid rgba(0,120,255,.2);
+  backdrop-filter:blur(10px);
+  position:sticky;
+  top:0;
+  background:rgba(0,0,0,.7);
+  z-index:999;
+}
+
+.logo{
+  height:80px;
+}
+
+nav{
+  display:flex;
+  gap:30px;
+}
+
+nav a{
+  color:#aaa;
+  text-decoration:none;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:#3b82f6;
+}
+
+.hero{
+  padding:120px 8%;
+}
+
+.hero small{
+  color:#3b82f6;
+  letter-spacing:4px;
+  font-size:14px;
+}
+
+.hero h1{
+  font-size:72px;
+  line-height:1.1;
+  margin:25px 0;
+}
+
+.hero-description{
+  max-width:700px;
+  color:#aaa;
+  font-size:18px;
+  line-height:2.2;
+  margin-top:40px;
+}
+
+.hero-message{
+  margin:50px 0;
+  display:flex;
+  flex-direction:column;
+  gap:32px;
+  max-width:1000px;
+}
+
+.message-block{
+  border-left:3px solid #3b82f6;
+  padding-left:20px;
+}
+
+.message-block span{
+  display:block;
+  color:#3b82f6;
+  font-size:14px;
+  letter-spacing:3px;
+  margin-bottom:12px;
+}
+
+.message-block p{
+  font-size:34px;
+  line-height:1.7;
+  font-weight:700;
+  color:#fff;
+}
+
+.btns{
+  margin-top:50px;
+}
+
+.btn{
+  display:inline-block;
+  padding:16px 32px;
+  border-radius:16px;
+  text-decoration:none;
+  margin-right:16px;
+  transition:.3s;
+}
+
+.primary{
+  background:#2563eb;
+  color:white;
+  box-shadow:0 0 30px rgba(37,99,235,.5);
+}
+
+.primary:hover{
+  background:#3b82f6;
+}
+
+.secondary{
+  border:1px solid rgba(59,130,246,.5);
+  color:white;
+}
+
+.secondary:hover{
+  background:rgba(59,130,246,.1);
+}
+
+section{
+  position:relative;
+  z-index:1;
+}
+
+.services,
+.about,
+.company{
+  padding:100px 8%;
+  border-top:1px solid rgba(0,120,255,.1);
+}
+
+.section-title{
+  color:#3b82f6;
+  letter-spacing:4px;
+  margin-bottom:15px;
+  font-size:14px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  margin-top:50px;
+}
+
+.card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(59,130,246,.2);
+  padding:35px;
+  border-radius:28px;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  border-color:#3b82f6;
+  box-shadow:0 0 40px rgba(59,130,246,.2);
+}
+
+.card h3{
+  margin-bottom:15px;
+  font-size:24px;
+}
+
+.card p{
+  color:#aaa;
+  line-height:1.9;
+}
+
+.about p{
+  color:#aaa;
+  line-height:2;
+  max-width:900px;
+  margin-top:20px;
+  font-size:18px;
+}
+
+.company-info{
+  display:grid;
+  gap:18px;
+  margin-top:40px;
+  color:#ccc;
+  line-height:1.8;
+}
+
+.company-info div{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(59,130,246,.1);
+  padding:20px 24px;
+  border-radius:16px;
+}
+
+footer{
+  padding:40px 8%;
+  border-top:1px solid rgba(0,120,255,.1);
+  color:#666;
+  text-align:center;
+}
+
+@media(max-width:768px){
+
+  header{
+    flex-direction:column;
+    gap:20px;
+  }
+
+  nav{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+  }
+
+  .hero{
+    padding:90px 8%;
+  }
+
+  .hero h1{
+    font-size:42px;
+  }
+
+  .message-block p{
+    font-size:24px;
+  }
+
+  .hero-description{
+    font-size:16px;
+  }
+
+}
+
+
+    /* お問い合わせフォーム */
+    .contact{
+      padding:100px 8%;
+      border-top:1px solid rgba(0,120,255,.1);
+    }
+
+    .contact h2{
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    .contact-lead{
+      color:#cbd5e1;
+      max-width:900px;
+      margin:0 0 40px;
+    }
+
+    .contact-form{
+      max-width:900px;
+      margin:0 auto;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(59,130,246,.2);
+      border-radius:28px;
+      padding:50px;
+    }
+
+    .form-group{
+      margin-bottom:28px;
+    }
+
+    .form-group label{
+      display:block;
+      font-weight:bold;
+      margin-bottom:10px;
+    }
+
+    .required,
+    .optional{
+      display:inline-block;
+      color:#fff;
+      font-size:12px;
+      font-weight:bold;
+      line-height:1.4;
+      padding:2px 8px;
+      border-radius:999px;
+      margin-left:8px;
+      vertical-align:middle;
+    }
+
+    .required{
+      background:#dc2626;
+    }
+
+    .optional{
+      background:#475569;
+    }
+
+    .contact-form input[type="text"],
+    .contact-form input[type="email"],
+    .contact-form input[type="tel"],
+    .contact-form select,
+    .contact-form textarea{
+      width:100%;
+      box-sizing:border-box;
+      min-height:52px;
+      padding:14px 16px;
+      font:inherit;
+      color:#fff;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(59,130,246,.35);
+      border-radius:12px;
+    }
+
+    .contact-form select option{
+      color:#111827;
+    }
+
+    .contact-form textarea{
+      line-height:1.8;
+      resize:vertical;
+    }
+
+    .contact-form input[type="text"]:focus,
+    .contact-form input[type="email"]:focus,
+    .contact-form input[type="tel"]:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus{
+      outline:2px solid #3b82f6;
+      outline-offset:2px;
+      border-color:#3b82f6;
+    }
+
+    .form-consent label{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      cursor:pointer;
+      margin-bottom:0;
+    }
+
+    .form-consent input[type="checkbox"]{
+      width:22px;
+      height:22px;
+      flex-shrink:0;
+      margin-top:4px;
+      accent-color:#2563eb;
+    }
+
+    .form-consent input[type="checkbox"]:focus-visible{
+      outline:2px solid #3b82f6;
+      outline-offset:2px;
+    }
+
+    .privacy-note{
+      color:#94a3b8;
+      font-size:14px;
+      margin:8px 0 0 34px;
+    }
+
+    .mail-note{
+      color:#cbd5e1;
+      font-size:14px;
+      margin:0 0 20px;
+    }
+
+    .submit-btn{
+      display:inline-block;
+      min-height:56px;
+      background:#2563eb;
+      color:#fff;
+      border:none;
+      padding:16px 48px;
+      border-radius:999px;
+      font:inherit;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .submit-btn:hover{
+      background:#1d4ed8;
+    }
+
+    .submit-btn:focus-visible{
+      outline:2px solid #3b82f6;
+      outline-offset:3px;
+    }
+
+    @media(max-width:768px){
+      .contact{
+        padding:70px 6%;
+      }
+
+      .contact h2{
+        font-size:32px;
+      }
+
+      .contact-form{
+        padding:30px 24px;
+      }
+
+      .submit-btn{
+        width:100%;
+      }
+    }
+
+    /* プライバシーポリシー */
+    .privacy-policy{
+      padding:100px 8%;
+      border-top:1px solid rgba(0,120,255,.1);
+    }
+
+    .privacy-policy h2{
+      font-size:42px;
+      margin-bottom:40px;
+    }
+
+    .privacy-policy-body{
+      max-width:900px;
+      margin:0 auto;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(59,130,246,.2);
+      border-radius:28px;
+      padding:50px;
+      color:#cbd5e1;
+      line-height:1.9;
+      text-align:left;
+    }
+
+    .privacy-policy-body p{
+      margin:0;
+    }
+
+    .privacy-policy-body h3{
+      color:#fff;
+      font-size:20px;
+      margin:36px 0 10px;
+    }
+
+    .privacy-policy-meta{
+      margin-top:40px;
+    }
+
+    .form-consent a{
+      color:#3b82f6;
+    }
+
+    .form-consent a:focus-visible{
+      outline:2px solid #3b82f6;
+      outline-offset:2px;
+    }
+
+    @media(max-width:768px){
+      .privacy-policy{
+        padding:70px 6%;
+      }
+
+      .privacy-policy h2{
+        font-size:32px;
+      }
+
+      .privacy-policy-body{
+        padding:30px 24px;
+      }
+    }
+
+    /* メンバーページ */
+    .members{
+      padding:100px 8%;
+    }
+    .members h2{
+      font-size:42px;
+      margin-bottom:50px;
+    }
+    .greeting{
+      display:flex;
+      gap:50px;
+      align-items:flex-start;
+      max-width:1000px;
+    }
+    .greeting img{
+      width:320px;
+      max-width:100%;
+      aspect-ratio:4/5;
+      object-fit:cover;
+      border-radius:28px;
+      border:1px solid rgba(59,130,246,.2);
+    }
+    .greeting-text h3{
+      font-size:28px;
+      margin-bottom:25px;
+    }
+    .greeting-text p{
+      color:#aaa;
+      line-height:2;
+      margin-bottom:20px;
+    }
+    .greeting-sign{
+      color:#fff;
+      font-weight:700;
+      margin-top:30px;
+    }
+    .officers{
+      margin-top:80px;
+    }
+    .officers h3{
+      font-size:28px;
+      margin-bottom:10px;
+    }
+    .member-card{
+      text-align:left;
+    }
+    .member-card img,
+    .member-placeholder{
+      width:100%;
+      aspect-ratio:4/3;
+      object-fit:cover;
+      border-radius:20px;
+      margin-bottom:20px;
+      border:1px solid rgba(59,130,246,.2);
+    }
+    .member-placeholder{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:64px;
+      font-weight:700;
+      color:#3b82f6;
+      background:rgba(59,130,246,.08);
+    }
+    .member-role{
+      color:#3b82f6;
+      font-size:14px;
+      letter-spacing:2px;
+      margin-bottom:8px;
+    }
+    @media(max-width:768px){
+      .members{
+        padding:70px 6%;
+      }
+      .members h2{
+        font-size:32px;
+      }
+      .greeting{
+        flex-direction:column;
+        gap:30px;
+      }
+      .greeting img{
+        width:100%;
+      }
+    }
+
 </style>
 </head>
+
 <body>
+
 <header>
-<img src="logo.png" alt="FROW" class="logo">
-<nav>
-<a href="index.html#services">事業内容</a>
-<a href="index.html#about">会社概要</a>
-<a href="index.html#company">会社情報</a>
-<a href="members.html">メンバー</a>
-<a href="contact.html">お問い合わせ</a>
-</nav>
+
+  <img src="logo.png" class="logo" alt="FROW Inc. Logo">
+
+  <nav>
+    <a href="index.html#services">事業内容</a>
+    <a href="index.html#about">会社概要</a>
+    <a href="index.html#company">会社情報</a>
+    <a href="members.html">メンバー</a>
+    <a href="contact.html">お問い合わせ</a>
+  </nav>
+
 </header>
-<section id="members">
-<div class="label">MEMBERS</div>
-<h2>メンバー</h2>
-<div class="greeting">
-<div class="greeting-photo"><img src="umezaki.jpg" alt="代表取締役社長 梅崎 佑太"></div>
-<div class="greeting-text">
-<h3>代表挨拶</h3>
-<p>私たちFROWは、「覚醒は、没頭の先にある。」という理念のもと、人が最も力を発揮できる"FLOW"を創ることに挑戦しています。</p>
-<p>挑戦の中で生まれる集中が成長を生み、その成長が次の挑戦を呼ぶ。その循環を、お客様とともに、そして社会全体に広げていくことが私たちの使命です。</p>
-<p>通信インフラと人材ソリューションを通じて社会を支え、新たな価値を生み出し続ける企業でありたいと考えています。</p>
-<p>今後とも、株式会社FROWをよろしくお願いいたします。</p>
-<p class="greeting-sign">代表取締役社長　梅崎 佑太</p>
-</div>
-</div>
+
+<section class="members">
+
+  <div class="section-title">
+    MEMBERS
+  </div>
+
+  <h2>メンバー</h2>
+
+  <div class="greeting">
+    <img src="umezaki.jpg" alt="代表取締役社長 梅崎 佑太">
+    <div class="greeting-text">
+      <h3>代表挨拶</h3>
+      <p>私たちFROWは、「覚醒は、没頭の先にある。」という理念のもと、人が最も力を発揮できる"FLOW"を創ることに挑戦しています。</p>
+      <p>挑戦の中で生まれる集中が成長を生み、その成長が次の挑戦を呼ぶ。その循環を、お客様とともに、そして社会全体に広げていくことが私たちの使命です。</p>
+      <p>通信インフラと人材ソリューションを通じて社会を支え、新たな価値を生み出し続ける企業でありたいと考えています。</p>
+      <p>今後とも、株式会社FROWをよろしくお願いいたします。</p>
+      <p class="greeting-sign">代表取締役社長　梅崎 佑太</p>
+    </div>
+  </div>
+
+  <div class="officers">
+    <h3>役員紹介</h3>
+    <div class="cards">
+      <div class="card member-card">
+        <img src="umezaki.jpg" alt="梅崎 佑太">
+        <div class="member-role">代表取締役社長</div>
+        <h3>梅崎 佑太</h3>
+      </div>
+      <div class="card member-card">
+        <div class="member-placeholder">福</div>
+        <div class="member-role">取締役副社長</div>
+        <h3>福山 凌太</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="btns">
+    <a href="contact.html" class="btn primary">お問い合わせ</a>
+  </div>
+
 </section>
-<section id="officers">
-<div class="label">OFFICERS</div>
-<h2>役員紹介</h2>
-<div class="grid">
-<div class="card member-card">
-<img src="umezaki.jpg" alt="梅崎 佑太">
-<h3>梅崎 佑太</h3>
-<p class="member-role">代表取締役社長</p>
-</div>
-<div class="card member-card">
-<div class="member-placeholder">福</div>
-<h3>福山 凌太</h3>
-<p class="member-role">取締役副社長</p>
-</div>
-</div>
-</section>
-<div class="contact-cta"><a class="button" href="contact.html">お問い合わせ</a></div>
+
 <footer>
-© 2026 FROW Inc. All rights reserved.<br>
-<a href="contact.html#privacy-policy">プライバシーポリシー</a>
+  © 2026 FROW Inc. All Rights Reserved.
 </footer>
+
 </body>
 </html>
