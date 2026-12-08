@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FROW Inc.</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#000;color:#fff;line-height:1.8;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at top,#0066ff55,transparent 50%),radial-gradient(circle at bottom right,#0033aa44,transparent 40%);pointer-events:none;z-index:-1}
+a{color:#fff;text-decoration:none}
+header{position:sticky;top:0;z-index:999;display:flex;justify-content:space-between;align-items:center;padding:24px 8%;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,120,255,.2)}
+.logo{height:80px;width:auto;display:block}
+nav{display:flex;gap:32px;font-size:14px}
+nav a:hover{color:#3b82f6}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 8%}
+.hero-logo{width:min(620px,90vw);margin-bottom:40px;filter:drop-shadow(0 0 35px rgba(0,120,255,.45))}
+.hero h1{font-size:clamp(42px,7vw,82px);line-height:1.25;letter-spacing:.08em}
+.hero h1 span{color:#2563eb}
+.hero p{margin-top:28px;color:#ccc;font-size:18px}
+.button{display:inline-block;margin-top:42px;padding:16px 42px;background:#2563eb;border-radius:30px;font-weight:bold}
+section{padding:110px 8%}
+.label{color:#3b82f6;letter-spacing:4px;font-weight:bold;font-size:14px}
+h2{font-size:42px;margin:15px 0 35px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
+.card{background:#111;padding:35px;border-radius:18px;border:1px solid #222}
+.card h3{font-size:24px;margin-bottom:15px}
+.card p{color:#bbb}
+.about p{font-size:20px;color:#ddd;max-width:900px}
+.company table{width:100%;border-collapse:collapse;max-width:900px}
+.company th,.company td{padding:20px;border-bottom:1px solid #222;text-align:left}
+.company th{width:220px;color:#aaa}
+footer{text-align:center;padding:40px;color:#777;border-top:1px solid #222}
+footer a{color:#9ca3af;text-decoration:underline}
+.contact-form{max-width:760px;display:grid;gap:22px}
+.form-group label{display:block;font-weight:bold;margin-bottom:8px;font-size:15px}
+.required{color:#f87171;font-size:13px;margin-left:8px}
+.optional{color:#9ca3af;font-size:13px;margin-left:8px}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #333;background:#0b0b0b;color:#fff;font-size:16px;font-family:inherit}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.25)}
+.contact-form textarea{resize:vertical}
+.form-error{display:none;color:#f87171;font-size:14px;margin-top:6px}
+.consent{display:flex;gap:12px;align-items:flex-start;color:#ddd;font-size:15px}
+.consent input{width:auto;margin-top:6px;accent-color:#2563eb}
+.consent a{color:#3b82f6;text-decoration:underline}
+.submit-btn{justify-self:start;padding:16px 42px;background:#2563eb;border:none;border-radius:30px;color:#fff;font-weight:bold;font-size:16px;cursor:pointer;font-family:inherit}
+.submit-btn:hover{background:#1d4ed8}
+.form-note{color:#aaa;font-size:14px}
+.privacy-body{max-width:900px;color:#ddd}
+.privacy-body h3{color:#fff;font-size:20px;margin:32px 0 10px}
+.privacy-body ul{margin:10px 0 10px 22px}
+@media(max-width:700px){nav{gap:14px;font-size:12px}h2{font-size:32px}section{padding:80px 6%}.company th,.company td{display:block;width:100%}.submit-btn{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<img src="logo.png" alt="FROW" class="logo">
+<nav>
+<a href="#services">事業内容</a>
+<a href="#about">会社概要</a>
+<a href="#company">会社情報</a>
+<a href="members.html">メンバー</a>
+<a href="contact.html">お問い合わせ</a>
+</nav>
+</header>
+<main class="hero">
+<img src="logo.png" alt="FROW" class="hero-logo">
+<h1>覚醒は、<span>没頭</span>の先にある。</h1>
+<p>通信インフラと人材ソリューションを通じて、人が最も力を発揮できる“FLOW”を創る。</p>
+<a class="button" href="contact.html">お問い合わせ</a>
+</main>
+<section id="services">
+<div class="label">SERVICES</div>
+<h2>事業内容</h2>
+<div class="grid">
+<div class="card">
+<h3>通信インフラ事業</h3>
+<p>光回線・モバイル通信などの提案・販売を通じて、お客様の暮らしとビジネスを支える通信環境づくりを支援します。</p>
+</div>
+<div class="card">
+<h3>人材ソリューション事業</h3>
+<p>企業の成長に必要な人材の採用・育成・定着を支援し、組織と個人がともに力を発揮できる環境を創ります。</p>
+</div>
+</div>
+</section>
+<section id="about" class="about">
+<div class="label">ABOUT</div>
+<h2>会社概要</h2>
+<p>
+FROWは、「覚醒は、没頭の先にある。」という理念のもと、人が最も力を発揮できる“FLOW”を創ることに挑戦しています。挑戦の中で生まれる集中が成長を生み、その成長が次の挑戦を呼ぶ。その循環を社会全体に広げていくことが私たちの使命です。
+</p>
+</section>
+<section id="company" class="company">
+<div class="label">COMPANY</div>
+<h2>会社情報</h2>
+<table>
+<tr><th>会社名</th><td>株式会社FROW</td></tr>
+<tr><th>代表者</th><td>代表取締役社長 梅崎 佑太</td></tr>
+<tr><th>事業内容</th><td>通信インフラ事業 / 人材ソリューション事業</td></tr>
+</table>
+</section>
+<footer>
+© 2026 FROW Inc. All rights reserved.<br>
+<a href="contact.html#privacy-policy">プライバシーポリシー</a>
+</footer>
+</body>
+</html>
