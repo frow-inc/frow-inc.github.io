@@ -709,6 +709,69 @@ footer{
     @media(max-width:768px){
       .hero-visual{height:180px;}
     }
+
+    /* ロゴ登場（軌跡） */
+    .hero-visual .arriving-logo,
+    .hero-visual .logo-trail{
+      position:absolute;
+      left:50%;
+      top:55%;
+      width:112px;
+      height:112px;
+      object-fit:cover;
+      border-radius:18px;
+      opacity:0;
+      pointer-events:none;
+      animation:logoArrive 2.4s cubic-bezier(.22,.9,.28,1) 3s both;
+    }
+    .hero-visual .arriving-logo{
+      z-index:3;
+      box-shadow:0 0 34px rgba(56,189,248,.55), 0 18px 44px rgba(0,0,0,.55);
+    }
+    .hero-visual .logo-trail{
+      z-index:2;
+      filter:blur(3px) saturate(1.6);
+    }
+    .hero-visual .logo-trail.t1{animation-delay:3.08s; --trail-opacity:.45;}
+    .hero-visual .logo-trail.t2{animation-delay:3.16s; --trail-opacity:.32;}
+    .hero-visual .logo-trail.t3{animation-delay:3.24s; --trail-opacity:.22;}
+    .hero-visual .logo-trail.t4{animation-delay:3.32s; --trail-opacity:.14;}
+    .hero-visual .logo-trail.t5{animation-delay:3.40s; --trail-opacity:.08;}
+    @keyframes logoArrive{
+      0%{
+        opacity:0;
+        transform:translate(calc(-50% - 300px), calc(-50% + 96px)) rotate(-24deg) scale(.35);
+      }
+      18%{
+        opacity:var(--trail-opacity,1);
+      }
+      55%{
+        opacity:var(--trail-opacity,1);
+        transform:translate(calc(-50% - 90px), calc(-50% - 72px)) rotate(10deg) scale(.78);
+      }
+      78%{
+        opacity:var(--trail-opacity,1);
+        transform:translate(calc(-50% + 26px), calc(-50% + 10px)) rotate(-4deg) scale(1.08);
+      }
+      100%{
+        opacity:var(--trail-opacity,1);
+        transform:translate(-50%,-50%) rotate(0deg) scale(1);
+      }
+    }
+    .hero-visual .core{
+      animation:corePulse 2.4s ease-in-out infinite, coreFade .8s ease 4.6s both;
+    }
+    @keyframes coreFade{
+      to{opacity:0;}
+    }
+    @media(max-width:768px){
+      .hero-visual .arriving-logo,
+      .hero-visual .logo-trail{
+        width:88px;
+        height:88px;
+        border-radius:14px;
+      }
+    }
 </style>
 </head>
 
@@ -736,6 +799,12 @@ footer{
     <span class="ring"></span>
     <span class="ring"></span>
     <span class="core"></span>
+    <img class="logo-trail t5" src="logo.png" alt="" aria-hidden="true">
+    <img class="logo-trail t4" src="logo.png" alt="" aria-hidden="true">
+    <img class="logo-trail t3" src="logo.png" alt="" aria-hidden="true">
+    <img class="logo-trail t2" src="logo.png" alt="" aria-hidden="true">
+    <img class="logo-trail t1" src="logo.png" alt="" aria-hidden="true">
+    <img class="arriving-logo" src="logo.png" alt="FROW ロゴ">
     <span class="visual-label">FLOW × GROW</span>
     <span class="visual-label right">FROW Inc.</span>
   </div>
