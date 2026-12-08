@@ -798,6 +798,14 @@ footer{
     @media(max-width:768px){
       .hero-visual .arriving-logo{width:158px; height:auto;}
     }
+
+    /* ロゴ ノイズ／波打ち */
+    .hero-visual .arriving-logo.settled{
+      animation:none;
+      opacity:1;
+      transform:translate(-50%,-50%);
+      filter:url(#logo-noise) drop-shadow(0 0 22px rgba(56,189,248,.45));
+    }
 </style>
 </head>
 
@@ -825,6 +833,12 @@ footer{
     <span class="ring"></span>
     <span class="ring"></span>
     <span class="core"></span>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="logo-noise" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence id="logo-turbulence" type="fractalNoise" baseFrequency="0.012 0.09" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap id="logo-displacement" in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </svg>
     <canvas class="particles" aria-hidden="true"></canvas>
     <img class="arriving-logo" src="logo-transparent.png" alt="FROW ロゴ">
     <span class="visual-label">FLOW × GROW</span>
@@ -1126,6 +1140,34 @@ footer{
         }
         requestAnimationFrame(frame);
       }
+    })();
+  </script>
+
+
+  <script>
+    (function(){
+      var logo = document.querySelector('.hero-visual .arriving-logo');
+      var disp = document.getElementById('logo-displacement');
+      var turb = document.getElementById('logo-turbulence');
+      if(!logo || !disp || !turb) return;
+      setTimeout(function(){
+        logo.classList.add('settled');
+        var start = performance.now();
+        var seed = 7;
+        setInterval(function(){
+          seed = (seed + 1) % 100;
+          turb.setAttribute('seed', seed);
+        }, 140);
+        function frame(now){
+          var t = (now - start) / 1000;
+          var wave = 4.5 + Math.sin(t * 2.2) * 2.5;
+          var glitch = (t % 3.4) < 0.12 ? 13 : 0;
+          disp.setAttribute('scale', (wave + glitch).toFixed(2));
+          logo.style.transform = 'translate(calc(-50% + ' + (glitch ? (Math.random()*6-3).toFixed(1) : 0) + 'px),-50%)';
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }, 6600);
     })();
   </script>
 
