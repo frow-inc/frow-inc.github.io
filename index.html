@@ -783,20 +783,20 @@ footer{
       pointer-events:none;
     }
     .hero-visual .arriving-logo{
-      width:252px;
+      width:190px;
       height:auto;
       object-fit:contain;
       border-radius:0;
       box-shadow:none;
       filter:drop-shadow(0 0 22px rgba(56,189,248,.45));
-      animation:logoFadeIn 1s ease 3.3s both;
+      animation:logoFadeIn 1s ease 5.5s both;
     }
     @keyframes logoFadeIn{
       from{opacity:0; transform:translate(-50%,-50%) scale(.96);}
       to{opacity:1; transform:translate(-50%,-50%) scale(1);}
     }
     @media(max-width:768px){
-      .hero-visual .arriving-logo{width:204px; height:auto;}
+      .hero-visual .arriving-logo{width:158px; height:auto;}
     }
 </style>
 </head>
@@ -1078,7 +1078,7 @@ footer{
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = W * dpr; canvas.height = H * dpr;
         ctx.setTransform(dpr,0,0,dpr,0,0);
-        var lw = logo.clientWidth || 252;
+        var lw = logo.clientWidth || 190;
         var lh = lw * img.height / img.width;
         var cx = W/2, cy = H*0.55;
         var off = document.createElement('canvas');
@@ -1104,7 +1104,7 @@ footer{
             }
           }
         }
-        var duration = 2600;
+        var duration = 5000;
         var t0 = performance.now();
         function frame(now){
           var t = (now - t0) / duration;
