@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お問い合わせ | 株式会社FROW</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#000;color:#fff;line-height:1.8;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at top right,#0066ff55,transparent 35%),radial-gradient(circle at bottom left,#0033aa44,transparent 35%);z-index:-1}
+a{color:#fff;text-decoration:none}
+header{position:sticky;top:0;z-index:999;display:flex;justify-content:space-between;align-items:center;padding:24px 8%;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,120,255,.2)}
+.logo{height:80px;width:auto;display:block}
+nav{display:flex;gap:32px;font-size:14px}
+nav a:hover{color:#3b82f6}
+section{padding:110px 8%}
+.label{color:#3b82f6;letter-spacing:4px;font-weight:bold;font-size:14px}
+h2{font-size:42px;margin:15px 0 35px}
+footer{text-align:center;padding:40px;color:#777;border-top:1px solid #222}
+footer a{color:#9ca3af;text-decoration:underline}
+.contact-form{max-width:760px;display:grid;gap:22px}
+.form-group label{display:block;font-weight:bold;margin-bottom:8px;font-size:15px}
+.required{color:#f87171;font-size:13px;margin-left:8px}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #333;background:#0b0b0b;color:#fff;font-size:16px;font-family:inherit}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.25)}
+.contact-form textarea{resize:vertical}
+.form-error{display:none;color:#f87171;font-size:14px;margin-top:6px}
+.consent{display:flex;gap:12px;align-items:flex-start;color:#ddd;font-size:15px}
+.consent input{width:auto;margin-top:6px;accent-color:#2563eb}
+.consent a{color:#3b82f6;text-decoration:underline}
+.submit-btn{justify-self:start;padding:16px 42px;background:#2563eb;border:none;border-radius:30px;color:#fff;font-weight:bold;font-size:16px;cursor:pointer;font-family:inherit}
+.submit-btn:hover{background:#1d4ed8}
+.privacy-body{max-width:900px;color:#ddd}
+.privacy-body h3{color:#fff;font-size:20px;margin:32px 0 10px}
+.privacy-body ul{margin:10px 0 10px 22px}
+.page-back{padding:0 8% 80px}
+.page-back a{color:#3b82f6;font-weight:bold}
+@media(max-width:700px){nav{display:none}h2{font-size:32px}section{padding:80px 6%}.submit-btn{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html"><img src="logo.png" alt="FROW" class="logo"></a>
+<nav>
+<a href="index.html">トップ</a>
+<a href="members.html">メンバー</a>
+<a href="contact.html">お問い合わせ</a>
+</nav>
+</header>
+<section id="contact">
+<div class="label">CONTACT</div>
+<h2>お問い合わせ</h2>
+<form id="contact-form" class="contact-form" novalidate>
+<div class="form-group">
+<label for="inquiry-type">お問い合わせ種別<span class="required">※必須</span></label>
+<select id="inquiry-type" name="inquiry-type" required>
+<option value="">選択してください</option>
+<option value="通信インフラ事業について">通信インフラ事業について</option>
+<option value="人材ソリューション事業について">人材ソリューション事業について</option>
+<option value="採用について">採用について</option>
+<option value="その他">その他</option>
+</select>
+<p class="form-error" id="error-inquiry-type">お問い合わせ種別を選択してください。</p>
+</div>
+<div class="form-group">
+<label for="company">会社名<span class="required">※必須</span></label>
+<input type="text" id="company" name="company" autocomplete="organization" required>
+<p class="form-error" id="error-company">会社名を入力してください。</p>
+</div>
+<div class="form-group">
+<label for="name">氏名<span class="required">※必須</span></label>
+<input type="text" id="name" name="name" autocomplete="name" required>
+<p class="form-error" id="error-name">氏名を入力してください。</p>
+</div>
+<div class="form-group">
+<label for="email">メールアドレス<span class="required">※必須</span></label>
+<input type="email" id="email" name="email" autocomplete="email" required>
+<p class="form-error" id="error-email">正しいメールアドレスを入力してください。</p>
+</div>
+<div class="form-group">
+<label for="tel">電話番号</label>
+<input type="tel" id="tel" name="tel" autocomplete="tel">
+</div>
+<div class="form-group">
+<label for="message">お問い合わせ内容<span class="required">※必須</span></label>
+<textarea id="message" name="message" rows="7" required></textarea>
+<p class="form-error" id="error-message">お問い合わせ内容を入力してください。</p>
+</div>
+<div>
+<label class="consent">
+<input type="checkbox" id="privacy-consent" required>
+<span><a href="#privacy-policy">プライバシーポリシー</a>に同意する<span class="required">※必須</span></span>
+</label>
+<p class="form-error" id="error-privacy-consent">プライバシーポリシーへの同意が必要です。</p>
+</div>
+<button type="submit" class="submit-btn">メールで送信する</button>
+</form>
+</section>
+<section id="privacy-policy">
+<div class="label">PRIVACY POLICY</div>
+<h2>プライバシーポリシー</h2>
+<div class="privacy-body">
+<p>株式会社FROW（以下「当社」といいます。）は、お客様の個人情報の重要性を認識し、個人情報の保護に関する法律その他の関係法令を遵守するとともに、以下のとおりプライバシーポリシーを定め、個人情報の適切な取り扱いに努めます。</p>
+<h3>1. 個人情報の取得について</h3>
+<p>当社は、お問い合わせフォームへのご入力などを通じて、会社名、お名前、メールアドレス、電話番号、お問い合わせ内容等の個人情報を取得することがあります。個人情報の取得にあたっては、利用目的を明らかにし、適法かつ公正な手段によって行います。</p>
+<h3>2. 個人情報の利用目的</h3>
+<p>当社は、取得した個人情報を以下の目的の範囲内で利用いたします。</p>
+<ul>
+<li>お問い合わせへの回答および連絡のため</li>
+<li>当社サービスのご案内、ご提案のため</li>
+<li>契約の締結および履行のため</li>
+<li>サービス品質の向上および業務改善のため</li>
+</ul>
+<h3>3. 個人情報の第三者提供について</h3>
+<p>当社は、法令に基づく場合を除き、ご本人の同意なく個人情報を第三者に提供することはありません。</p>
+<h3>4. 個人情報の管理について</h3>
+<p>当社は、個人情報への不正アクセス、紛失、漏えい、改ざん等を防止するため、適切な安全管理措置を講じ、個人情報を厳重に管理いたします。</p>
+<h3>5. 個人情報の開示・訂正・削除について</h3>
+<p>ご本人から、自己の個人情報の開示、訂正、追加、削除、利用停止等のご請求があった場合には、ご本人であることを確認のうえ、法令に従い速やかに対応いたします。</p>
+<h3>6. プライバシーポリシーの変更について</h3>
+<p>当社は、法令の改正や事業内容の変更等に応じて、本ポリシーを予告なく変更することがあります。変更後の内容は、本ページに掲載した時点から効力を生じるものとします。</p>
+<h3>7. お問い合わせ窓口</h3>
+<p>個人情報の取り扱いに関するお問い合わせは、当社お問い合わせフォームよりご連絡ください。</p>
+<p style="text-align:right;color:#888;margin-top:32px">制定日：2026年12月8日</p>
+</div>
+</section>
+<div class="page-back"><a href="index.html">← トップページに戻る</a></div>
+<footer>
+© 2026 FROW Inc. All rights reserved.<br>
+<a href="#privacy-policy">プライバシーポリシー</a>
+</footer>
+<script>
+(function(){
+var form=document.getElementById('contact-form');
+form.addEventListener('submit',function(event){
+event.preventDefault();
+var inquiryType=document.getElementById('inquiry-type');
+var company=document.getElementById('company');
+var name=document.getElementById('name');
+var email=document.getElementById('email');
+var tel=document.getElementById('tel');
+var message=document.getElementById('message');
+var consent=document.getElementById('privacy-consent');
+var valid=true;
+function validate(field,errorId,isValid){
+var error=document.getElementById(errorId);
+error.style.display=isValid?'none':'block';
+field.setAttribute('aria-invalid',isValid?'false':'true');
+if(!isValid)valid=false;
+}
+validate(inquiryType,'error-inquiry-type',inquiryType.value!=='');
+validate(company,'error-company',company.value.trim()!=='');
+validate(name,'error-name',name.value.trim()!=='');
+validate(email,'error-email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
+validate(message,'error-message',message.value.trim()!=='');
+validate(consent,'error-privacy-consent',consent.checked);
+if(!valid){
+var firstInvalid=form.querySelector('[aria-invalid="true"]');
+if(firstInvalid)firstInvalid.focus();
+return;
+}
+var subject='【FROWホームページ】お問い合わせ：'+inquiryType.value;
+var body=['お問い合わせ種別：'+inquiryType.value,'会社名：'+company.value.trim(),'氏名：'+name.value.trim(),'メールアドレス：'+email.value.trim(),'電話番号：'+tel.value.trim(),'','お問い合わせ内容：',message.value.trim()].join('\n');
+window.location.href='mailto:r.fukuyama@frow.co.jp,y.umezaki@frow.co.jp?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+});
+})();
+</script>
+</body>
+</html>
