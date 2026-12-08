@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>メンバー | 株式会社FROW</title>
+<meta name="description" content="株式会社FROWのメンバー紹介。代表取締役社長 梅崎佑太、取締役副社長 福山凌太をご紹介します。">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:#e5e7eb;background:#000;line-height:1.8}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,0.08)}
+.header-inner{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo img{height:34px;width:auto}
+nav ul{display:flex;gap:32px;list-style:none}
+nav a{font-size:14px;color:#d1d5db;transition:color .2s}
+nav a:hover{color:#3b82f6}
+@media(max-width:640px){nav ul{gap:18px}nav a{font-size:13px}}
+section{padding:100px 24px}
+.container{max-width:1100px;margin:0 auto}
+.section-label{color:#3b82f6;font-size:13px;font-weight:700;letter-spacing:.3em;text-align:center}
+.section-title{font-size:clamp(24px,4vw,34px);font-weight:700;text-align:center;margin:12px 0 16px;letter-spacing:.06em}
+.section-lead{text-align:center;color:#9ca3af;max-width:720px;margin:0 auto 56px;font-size:15px}
+.members{background:#000;padding-top:170px}
+.greeting{display:flex;gap:48px;align-items:center;max-width:980px;margin:56px auto 0}
+.greeting-photo{flex:0 0 38%}
+.greeting-photo img{width:100%;height:100%;max-height:520px;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,0.08)}
+.greeting-text{flex:1}
+.greeting-text h3{font-size:22px;color:#fff;margin-bottom:24px;letter-spacing:.06em}
+.greeting-text p{color:#d1d5db;font-size:15px;margin-bottom:20px}
+.greeting-sign{color:#fff;font-weight:700;font-size:16px;margin-top:28px}
+.officers{background:#050505}
+.member-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;max-width:820px;margin:0 auto}
+.member-card{background:#0a0a0a;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:32px;text-align:center;transition:border-color .3s,transform .3s}
+.member-card:hover{border-color:rgba(59,130,246,0.5);transform:translateY(-4px)}
+.member-card img{width:180px;height:180px;object-fit:cover;border-radius:50%;margin:0 auto 24px;border:2px solid rgba(59,130,246,0.5)}
+.member-placeholder{width:180px;height:180px;border-radius:50%;margin:0 auto 24px;border:2px solid rgba(59,130,246,0.5);background:rgba(37,99,235,0.15);color:#3b82f6;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:700}
+.member-card h3{font-size:22px;color:#fff;margin-bottom:8px;letter-spacing:.06em}
+.member-role{color:#3b82f6;font-size:14px;font-weight:700;letter-spacing:.1em}
+.contact-cta{padding:0 24px 100px;text-align:center;background:#050505}
+.cta-button{display:inline-block;padding:16px 48px;background:#2563eb;color:#fff;border-radius:10px;font-size:16px;font-weight:700;letter-spacing:.1em;transition:background .2s}
+.cta-button:hover{background:#3b82f6}
+footer{border-top:1px solid rgba(255,255,255,0.08);padding:56px 24px 32px;background:#000}
+.footer-inner{max-width:1100px;margin:0 auto;text-align:center}
+.footer-inner img{height:40px;margin:0 auto 24px}
+.footer-nav{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:32px}
+.footer-nav a{font-size:14px;color:#9ca3af}
+.footer-nav a:hover{color:#3b82f6}
+.footer-bottom{color:#6b7280;font-size:12px}
+@media(max-width:760px){.greeting{flex-direction:column;gap:32px}.greeting-photo{flex:none;width:100%}.greeting-photo img{max-height:420px}}
+@media(max-width:640px){section{padding:72px 20px}.members{padding-top:140px}}
+</style>
+</head>
+<body>
+<header>
+<div class="header-inner">
+<a class="logo" href="index.html"><img src="logo.png" alt="FROW"></a>
+<nav>
+<ul>
+<li><a href="index.html">トップ</a></li>
+<li><a href="members.html">メンバー</a></li>
+<li><a href="contact.html">お問い合わせ</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<section class="members" id="members">
+<div class="container">
+<p class="section-label">MEMBERS</p>
+<h2 class="section-title">メンバー</h2>
+<div class="greeting">
+<div class="greeting-photo">
+<img src="umezaki.jpg" alt="代表取締役社長 梅崎 佑太">
+</div>
+<div class="greeting-text">
+<h3>代表挨拶</h3>
+<p>私たちFROWは、「覚醒は、没頭の先にある。」という理念のもと、人が最も力を発揮できる"FLOW"を創ることに挑戦しています。</p>
+<p>挑戦の中で生まれる集中が成長を生み、その成長が次の挑戦を呼ぶ。その循環を、お客様とともに、そして社会全体に広げていくことが私たちの使命です。</p>
+<p>通信インフラと人材ソリューションを通じて社会を支え、新たな価値を生み出し続ける企業でありたいと考えています。</p>
+<p>今後とも、株式会社FROWをよろしくお願いいたします。</p>
+<p class="greeting-sign">代表取締役社長　梅崎 佑太</p>
+</div>
+</div>
+</div>
+</section>
+<section class="officers" id="officers">
+<div class="container">
+<p class="section-label">OFFICERS</p>
+<h2 class="section-title">役員紹介</h2>
+<div class="member-grid">
+<div class="member-card">
+<img src="umezaki.jpg" alt="梅崎 佑太">
+<h3>梅崎 佑太</h3>
+<p class="member-role">代表取締役社長</p>
+</div>
+<div class="member-card">
+<div class="member-placeholder">福</div>
+<h3>福山 凌太</h3>
+<p class="member-role">取締役副社長</p>
+</div>
+</div>
+</div>
+</section>
+<div class="contact-cta">
+<a class="cta-button" href="contact.html">お問い合わせ</a>
+</div>
+<footer>
+<div class="footer-inner">
+<img src="logo.png" alt="FROW">
+<nav class="footer-nav">
+<a href="index.html">トップ</a>
+<a href="members.html">メンバー</a>
+<a href="contact.html">お問い合わせ</a>
+<a href="contact.html#privacy-policy">プライバシーポリシー</a>
+</nav>
+<p class="footer-bottom">&copy; 2026 FROW Inc. All rights reserved.</p>
+</div>
+</footer>
+</body>
+</html>
