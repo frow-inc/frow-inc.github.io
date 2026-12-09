@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://frow-inc.github.io/sitemap.xml
+Sitemap: https://frow.co.jp/sitemap.xml
