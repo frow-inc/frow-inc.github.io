@@ -773,7 +773,14 @@ footer{
     @media(max-width:768px){
       .greeting .coming-soon{width:100%;}
     }
-</style>
+
+    /* footer nav */
+    .footer-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 28px;margin-bottom:18px}
+    .footer-nav a{color:#dbe7f5;text-decoration:none;font-size:14px;letter-spacing:.08em;transition:color .25s}
+    .footer-nav a:hover{color:#5ec8ff}
+    .footer-logo{font-size:20px;font-weight:700;letter-spacing:.18em;color:#fff;margin-bottom:6px}
+    .footer-tag{font-size:11px;letter-spacing:.32em;color:#7fb6e8;margin-bottom:22px}
+  </style>
 </head>
 
 <body>
@@ -834,6 +841,15 @@ footer{
 </section>
 
 <footer>
+  <div class="footer-logo">FROW Inc.</div>
+  <div class="footer-tag">INNOVATION &amp; GROWTH</div>
+  <nav class="footer-nav">
+    <a href="index.html#services">事業内容</a>
+    <a href="index.html#about">会社概要</a>
+    <a href="members.html">メンバー</a>
+    <a href="contact.html">お問い合わせ</a>
+    <a href="contact.html#privacy-policy">プライバシーポリシー</a>
+  </nav>
   © 2026 FROW Inc. All Rights Reserved.
 </footer>
 
