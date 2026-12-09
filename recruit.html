@@ -802,6 +802,10 @@ footer{
     .location-name{font-size:26px;font-weight:800;margin-bottom:14px}
     .location-addr{line-height:2;color:#dbe7f5;font-size:16px}
     .location-addr a{color:#5ec8ff;text-decoration:none}
+
+    /* 4 cards in a row on PC */
+    @media(min-width:1024px){.services .cards,.recruit .cards{grid-template-columns:repeat(4,1fr)}}
+    @media(min-width:640px) and (max-width:1023px){.services .cards,.recruit .cards{grid-template-columns:repeat(2,1fr)}}
   </style>
 </head>
 
