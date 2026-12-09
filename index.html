@@ -849,6 +849,11 @@ footer{
 
     /* 2x2 cards on PC */
     @media(min-width:640px){.services .cards,.recruit .cards{grid-template-columns:repeat(2,1fr)}}
+
+    /* officers alignment in company info */
+    .officers-row{display:flex;align-items:flex-start}
+    .officers-list{display:flex;flex-direction:column;gap:4px}
+    .officer-role{display:inline-block;min-width:8.5em}
   </style>
 </head>
 
@@ -1053,9 +1058,12 @@ footer{
       2026年5月25日
     </div>
 
-    <div>
-      <strong>役員：</strong> 代表取締役社長　梅崎 佑太<br>
-      　　　取締役副社長　福山 凌太
+    <div class="officers-row">
+      <strong>役員：</strong>
+      <span class="officers-list">
+        <span><span class="officer-role">代表取締役社長</span>梅崎 佑太</span>
+        <span><span class="officer-role">取締役副社長</span>福山 凌太</span>
+      </span>
     </div>
 
   </div>
