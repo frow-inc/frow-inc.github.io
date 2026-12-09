@@ -783,6 +783,11 @@ footer{
     .footer-address{margin-bottom:18px;font-size:13px}
     .footer-address a{color:#9fc6ee;text-decoration:none}
     .footer-address a:hover{color:#5ec8ff;text-decoration:underline}
+
+    /* officers: symmetric pair */
+    .officers .cards{grid-template-columns:repeat(2,1fr);max-width:880px;margin-left:auto;margin-right:auto;align-items:stretch}
+    .officers .member-card{display:flex;flex-direction:column}
+    @media(max-width:640px){.officers .cards{grid-template-columns:1fr;max-width:420px}}
   </style>
 </head>
 
