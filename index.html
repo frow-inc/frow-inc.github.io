@@ -1129,7 +1129,13 @@ footer{
 
   <h2>拠点</h2>
 
-  <iframe class="location-map" src="https://www.google.com/maps?q=33.5908415,130.4172161&ll=33.5903,130.4189&z=17&output=embed" loading="lazy" allowfullscreen title="株式会社FROW 本社地図"></iframe>
+  <iframe class="location-map" id="location-map" src="https://www.google.com/maps?q=33.5908415,130.4172161&ll=33.5903,130.4189&z=17&output=embed" loading="lazy" allowfullscreen title="株式会社FROW 本社地図"></iframe>
+  <script>
+    if(window.innerWidth <= 640){
+      var mapFrame = document.getElementById('location-map');
+      mapFrame.src = mapFrame.src.replace('z=17', 'z=16');
+    }
+  </script>
 
   <div class="location-name">本社</div>
   <div class="location-addr">
